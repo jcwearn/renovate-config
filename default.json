@@ -11,6 +11,23 @@
     "gomodTidy",
     "gomodUpdateImportPaths"
   ],
+  "packageRules": [
+    {
+      "description": "Batch every non-major update into one branch and PR. A rule's groupName also resets any earlier groupSlug, so the per-monorepo groups from group:monorepos and group:recommended fold into this one branch.",
+      "matchUpdateTypes": [
+        "minor",
+        "patch",
+        "pin",
+        "digest"
+      ],
+      "groupName": "all non-major dependencies"
+    }
+  ],
+  "lockFileMaintenance": {
+    "schedule": [
+      "* 0 1 * *"
+    ]
+  },
   "customManagers": [
     {
       "customType": "regex",

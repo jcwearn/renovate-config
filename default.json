@@ -11,6 +11,25 @@
     "gomodTidy",
     "gomodUpdateImportPaths"
   ],
+  "packageRules": [
+    {
+      "description": "Batch every non-major update into one branch and PR. Listed after `extends` so it wins over the per-monorepo groups from group:monorepos and group:recommended.",
+      "matchUpdateTypes": [
+        "minor",
+        "patch",
+        "pin",
+        "digest"
+      ],
+      "groupName": "all non-major dependencies"
+    }
+  ],
+  "lockFileMaintenance": {
+    "enabled": true,
+    "automerge": true,
+    "schedule": [
+      "* 0 1 * *"
+    ]
+  },
   "customManagers": [
     {
       "customType": "regex",

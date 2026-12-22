@@ -39,8 +39,16 @@ it up with no hand-editing.
   `= 2.4.1` as a bare `3.0.0`. A repo that pins that way should disable the built-in manager for the
   file, or the two managers will fight over it.
 
-`config:best-practices` already enables weekly lock file maintenance via `:maintainLockFilesWeekly`,
-so repos don't need to declare `lockFileMaintenance` themselves.
+- `packageRules` — one rule groups every `minor`, `patch`, `pin` and `digest` update into a single
+  branch and PR named `all non-major dependencies`. It sits after `extends` on purpose: the
+  `group:monorepos` and `group:recommended` presets set their own `groupName` (react, vitest, oxlint
+  and so on), and the later rule wins, so those packages no longer open separate PRs. Major updates
+  are untouched and still get one PR each. Fewer PRs means fewer CI runs, and one automerge instead of
+  many rebases.
+- `lockFileMaintenance` — kept `enabled` and `automerge`d, with `schedule: ["* 0 1 * *"]` (hour 0 of
+  the 1st of the month) instead of the weekly default from `config:best-practices`
+  (`:maintainLockFilesWeekly`). The bot only acts when it runs, so a repo whose bot schedule does not
+  cover that hour on the 1st skips that month's lock-file PR.
 
 Do **not** add a top-level `minimumReleaseAge` here: `pin`, `bump`, `lockfileUpdate`, `rollback`,
 `replacement` and `lockFileMaintenance` updates carry no release timestamp, so with the default

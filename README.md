@@ -40,15 +40,16 @@ it up with no hand-editing.
   file, or the two managers will fight over it.
 
 - `packageRules` — one rule groups every `minor`, `patch`, `pin` and `digest` update into a single
-  branch and PR named `all non-major dependencies`. It sits after `extends` on purpose: the
-  `group:monorepos` and `group:recommended` presets set their own `groupName` (react, vitest, oxlint
-  and so on), and the later rule wins, so those packages no longer open separate PRs. Major updates
-  are untouched and still get one PR each. Fewer PRs means fewer CI runs, and one automerge instead of
-  many rebases.
-- `lockFileMaintenance` — kept `enabled` and `automerge`d, with `schedule: ["* 0 1 * *"]` (hour 0 of
-  the 1st of the month) instead of the weekly default from `config:best-practices`
-  (`:maintainLockFilesWeekly`). The bot only acts when it runs, so a repo whose bot schedule does not
-  cover that hour on the 1st skips that month's lock-file PR.
+  branch and PR named `all non-major dependencies`. A config's own rules are applied after everything
+  it extends, and a rule that sets `groupName` also resets any earlier `groupSlug`. So the
+  `group:monorepos` and `group:recommended` groups (react, vitest, oxlint and so on) and the `pin`
+  group land on the same branch instead of opening separate PRs. Major updates are untouched and
+  still get their own PR. Fewer PRs means fewer CI runs, and one automerge instead of many rebases.
+- `lockFileMaintenance` — only `schedule` changes, to `["* 0 1 * *"]` (hour 0 of the 1st of the
+  month) instead of the weekly default from `config:best-practices` (`:maintainLockFilesWeekly`).
+  Lock-file maintenance stays enabled, and automerge still comes from the bot's own lock-file rule.
+  This schedule replaces the repo's and the bot's top-level `schedule` for lock-file branches, so
+  the PR opens on the 1st whatever window the bot otherwise runs in.
 
 Do **not** add a top-level `minimumReleaseAge` here: `pin`, `bump`, `lockfileUpdate`, `rollback`,
 `replacement` and `lockFileMaintenance` updates carry no release timestamp, so with the default

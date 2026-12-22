@@ -13,7 +13,7 @@
   ],
   "packageRules": [
     {
-      "description": "Batch every non-major update into one branch and PR. Listed after `extends` so it wins over the per-monorepo groups from group:monorepos and group:recommended.",
+      "description": "Batch every non-major update into one branch and PR. A rule's groupName also resets any earlier groupSlug, so the per-monorepo groups from group:monorepos and group:recommended fold into this one branch.",
       "matchUpdateTypes": [
         "minor",
         "patch",
@@ -24,8 +24,6 @@
     }
   ],
   "lockFileMaintenance": {
-    "enabled": true,
-    "automerge": true,
     "schedule": [
       "* 0 1 * *"
     ]
